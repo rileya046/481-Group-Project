@@ -12,7 +12,7 @@ import numpy as np
 SpamDataFrame = pd.read_csv("emails.csv")
 SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Type': 'label'})
 
-SpamDataFrame['labels'] = SpamDataFrame['labels'].map({'Safe Email': 0,'Phishing Email': 1})
+SpamDataFrame['label'] = SpamDataFrame['label'].map({'Safe Email': 0,'Phishing Email': 1})
 
 
 # preprocessing
@@ -20,8 +20,8 @@ SpamDataFrame['labels'] = SpamDataFrame['labels'].map({'Safe Email': 0,'Phishing
 
 # split training vs testing
 ### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
-# X = 
-# y = 
+# X = ['Message']
+# y = ['label']
 
 # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
 
