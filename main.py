@@ -10,12 +10,15 @@ import numpy as np
 ### csv → DataFrame
 words = {}
 
+SpamDataFrame = pd.read_csv(emails.csv)
+SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Type': 'label'})
+
 # add all words to dictionary
 # for (i=0; i < csv.length(); i++) {
 #     for (j=0; j < csv[i].length; j++) {
 #         if csv[i][j] not in words:
 #             # add new word to words
-#             add whether word is spam or not spam
+#             # add whether word is spam or not spam
 #     }
 # }
 
