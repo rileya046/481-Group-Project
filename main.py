@@ -14,18 +14,20 @@ SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Ty
 
 SpamDataFrame['label'] = SpamDataFrame['label'].map({'Safe Email': 0,'Phishing Email': 1})
 
+# split training vs testing
+### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
+X = ['Message']
+y = ['label']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
 
 # preprocessing
 ### CountVectorizer (lowercase / punctuation / stop words handled)
+vectorizer = CountVectorizer()
+X_train_vector.fit_transform(X_train)
+X_text_vector = vectorizer.transform(X_test)
 
-# split training vs testing
-### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
-# X = ['Message']
-# y = ['label']
-
-# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
-
-words = {}
+# words = {}
 # add all words to dictionary
 # for (i=0; i < csv.length(); i++) {
 #     for (j=0; j < csv[i].length; j++) {
