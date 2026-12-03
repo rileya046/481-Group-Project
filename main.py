@@ -14,16 +14,6 @@ SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Ty
 
 SpamDataFrame['labels'] = SpamDataFrame['labels'].map({'Safe Email': 0,'Phishing Email': 1})
 
-words = {}
-# add all words to dictionary
-# for (i=0; i < csv.length(); i++) {
-#     for (j=0; j < csv[i].length; j++) {
-#         if csv[i][j] not in words:
-#             # add new word to words
-#             # add whether word is spam or not spam
-#     }
-# }
-
 
 # preprocessing
 ### CountVectorizer (lowercase / punctuation / stop words handled)
@@ -34,6 +24,16 @@ words = {}
 # y = 
 
 # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
+
+words = {}
+# add all words to dictionary
+# for (i=0; i < csv.length(); i++) {
+#     for (j=0; j < csv[i].length; j++) {
+#         if csv[i][j] not in words:
+#             # add new word to words
+#             # add whether word is spam or not spam
+#     }
+# }
 
 # model training
 ### model = MultinomialNB() 
