@@ -8,13 +8,13 @@ import numpy as np
 
 # import dataset
 ### csv → DataFrame
-words = {}
 
-SpamDataFrame = pd.read_csv(emails.csv)
+SpamDataFrame = pd.read_csv("emails.csv")
 SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Type': 'label'})
 
 SpamDataFrame['labels'] = SpamDataFrame['labels'].map({'Safe Email': 0,'Phishing Email': 1})
 
+words = {}
 # add all words to dictionary
 # for (i=0; i < csv.length(); i++) {
 #     for (j=0; j < csv[i].length; j++) {
