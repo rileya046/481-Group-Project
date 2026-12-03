@@ -8,6 +8,17 @@ import numpy as np
 
 # import dataset
 ### csv → DataFrame
+words = {}
+
+# add all words to dictionary
+# for (i=0; i < csv.length(); i++) {
+#     for (j=0; j < csv[i].length; j++) {
+#         if csv[i][j] not in words:
+#             # add new word to words
+#             add whether word is spam or not spam
+#     }
+# }
+
 
 # preprocessing
 ### CountVectorizer (lowercase / punctuation / stop words handled)
