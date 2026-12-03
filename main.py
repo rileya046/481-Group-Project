@@ -2,8 +2,8 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import f1_score
-import pandas
-import numpy
+import pandas as pd
+import numpy as np
 
 
 # import dataset
@@ -14,6 +14,10 @@ import numpy
 
 # split training vs testing
 ### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
+# X = 
+# y = 
+
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
 
 # model training
 ### model = MultinomialNB() 
@@ -22,3 +26,4 @@ import numpy
 # split words to phishing vs safe
 ### map to 0/1 for ease of evaluating
 ### map, key word value amount
+
