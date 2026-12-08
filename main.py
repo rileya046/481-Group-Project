@@ -15,30 +15,32 @@ nltk.download("stopwords")
 nltk.download("punkt")
 nltk.download("punkt_tab")
 
-# import dataset
-### csv → DataFrame
+# Import dataset
 SpamDataFrame = pd.read_csv("emails.csv")
-SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Type': 'label'})
+
+# Rename columns to match code
+SpamDataFrame = SpamDataFrame.rename(columns={
+    'text': 'Message', 'spam': 'label'
+})
 
 # Remove missing values and duplicates
 SpamDataFrame = SpamDataFrame.dropna(subset=['Message', 'label'])
-SpamDataFrame = SpamDataFrame.drop_duplicates()
+SpamDataFrame = SpamDataFrame.drop_duplicates(subset=['Message'])
 
-# Convert labels to numbers
-SpamDataFrame['label'] = SpamDataFrame['label'].map({'Safe Email': 0,'Phishing Email': 1})
+# Check dataset
+print("Total emails:", len(SpamDataFrame))
+print("\nLabel distribution:")
+print(SpamDataFrame["label"].value_counts())
 
-SpamDataFrame = SpamDataFrame.dropna(subset=['label'])
-SpamDataFrame['label'] = SpamDataFrame['label'].astype(int)
-
-# split training vs testing
-### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
+# Split training vs testing
+# train_test_split — scikit-learn 1.6.0 documentation - sklearn 
 X = SpamDataFrame['Message']
 y = SpamDataFrame['label']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)
 
-# preprocessing
-### CountVectorizer (lowercase / punctuation / stop words handled)
+# Preprocessing
+# CountVectorizer (lowercase / punctuation / stop words handled)
 stop_words = set(stopwords.words("english"))
 
 def remove_stopwords(text):
@@ -71,12 +73,11 @@ print("\nClassification Report:")
 print(classification_report(
     y_test,
     predictions,
-    target_names=["Safe Email", "Phishing Email"]
+    target_names=["Not spame", "Spam"]
 ))
 
 print("\nConfusion Matrix:")
 print(confusion_matrix(y_test, predictions))
-
 
 # Predict a new email
 def predict_email(message):
@@ -87,12 +88,11 @@ def predict_email(message):
     probabilities = model.predict_proba(message_vector)[0]
 
     if prediction == 1:
-        print("Prediction: Phishing Email")
+        print("Prediction: Spam")
         print(f"Confidence: {probabilities[1]:.2%}")
     else:
-        print("Prediction: Safe Email")
+        print("Prediction: Not spam")
         print(f"Confidence: {probabilities[0]:.2%}")
-
 
 # Example
 predict_email(
