@@ -1,34 +1,41 @@
 import pandas as pd
 import numpy as np
 import nltk
+
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, accuracy_score, classification_report, confusion_matrix
+
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 
+# Download NLTK
 nltk.download("stopwords")
 nltk.download("punkt")
 nltk.download("punkt_tab")
 
 # import dataset
 ### csv → DataFrame
-
 SpamDataFrame = pd.read_csv("emails.csv")
 SpamDataFrame = SpamDataFrame.rename(columns={'Email Text': 'Message', 'Email Type': 'label'})
 
+# Remove missing values and duplicates
 SpamDataFrame = SpamDataFrame.dropna(subset=['Message', 'label'])
 SpamDataFrame = SpamDataFrame.drop_duplicates()
 
+# Convert labels to numbers
 SpamDataFrame['label'] = SpamDataFrame['label'].map({'Safe Email': 0,'Phishing Email': 1})
+
+SpamDataFrame = SpamDataFrame.dropna(subset=['label'])
+SpamDataFrame['label'] = SpamDataFrame['label'].astype(int)
 
 # split training vs testing
 ### train_test_split — scikit-learn 1.6.0 documentation - sklearn 
 X = SpamDataFrame['Message']
 y = SpamDataFrame['label']
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)
 
 # preprocessing
 ### CountVectorizer (lowercase / punctuation / stop words handled)
@@ -45,14 +52,49 @@ def remove_stopwords(text):
 X_train = X_train.apply(remove_stopwords)
 X_test = X_test.apply(remove_stopwords)
 
+# Convert text into numerical features
 vectorizer = CountVectorizer()
 X_train_vector = vectorizer.fit_transform(X_train)
 X_test_vector = vectorizer.transform(X_test)
 
-# model training
-### model = MultinomialNB() 
-### model.fit(x_train, y_train)
+# Model training
+model = MultinomialNB()
+model.fit(X_train_vector, y_train)
 
-# split words to phishing vs safe
-### map to 0/1 for ease of evaluating
-### map, key word value amount
+# Model evalutation
+predictions = model.predict(X_test_vector)
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("F1 Score:", f1_score(y_test, predictions))
+
+print("\nClassification Report:")
+print(classification_report(
+    y_test,
+    predictions,
+    target_names=["Safe Email", "Phishing Email"]
+))
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, predictions))
+
+
+# Predict a new email
+def predict_email(message):
+    processed_message = remove_stopwords(message)
+    message_vector = vectorizer.transform([processed_message])
+
+    prediction = model.predict(message_vector)[0]
+    probabilities = model.predict_proba(message_vector)[0]
+
+    if prediction == 1:
+        print("Prediction: Phishing Email")
+        print(f"Confidence: {probabilities[1]:.2%}")
+    else:
+        print("Prediction: Safe Email")
+        print(f"Confidence: {probabilities[0]:.2%}")
+
+
+# Example
+predict_email(
+    "Your account has been suspended. Click here to verify your password."
+)
