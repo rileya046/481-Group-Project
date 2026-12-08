@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 import nltk
 
 from sklearn.naive_bayes import MultinomialNB
@@ -73,7 +72,7 @@ print("\nClassification Report:")
 print(classification_report(
     y_test,
     predictions,
-    target_names=["Not spame", "Spam"]
+    target_names=["Not spam", "Spam"]
 ))
 
 print("\nConfusion Matrix:")
@@ -94,7 +93,16 @@ def predict_email(message):
         print("Prediction: Not spam")
         print(f"Confidence: {probabilities[0]:.2%}")
 
-# Example
-predict_email(
-    "Your account has been suspended. Click here to verify your password."
-)
+# Working demonstration with user interaction
+print("\n=== Spam Email Classifier ===")
+while True:
+    email = input("\nPaste an email (or type 'exit'): ")
+
+    if email.strip().lower() == "exit":
+        print("Exiting spam classifier...")
+        break
+    if not email.strip():
+        print("Please enter an email.")
+        continue
+
+    predict_email(email)
